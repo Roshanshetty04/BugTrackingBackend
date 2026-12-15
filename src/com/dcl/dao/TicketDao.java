@@ -7,9 +7,14 @@ import com.dcl.dto.Ticket;
 
 public interface TicketDao {
 	int riseTicket(Ticket t);
+
 	boolean assignTicket(int ticket);
+
 	boolean changeStatus(int ticket);
+
 	void openTicketBySeverity();
+
 	void avgResolutionHours();
+
 	List<StatusHistory> getHistory(int ticketId);
 }

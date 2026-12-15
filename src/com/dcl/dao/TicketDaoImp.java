@@ -28,13 +28,13 @@ public class TicketDaoImp implements TicketDao {
 	@Override
 	public void openTicketBySeverity() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void avgResolutionHours() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
