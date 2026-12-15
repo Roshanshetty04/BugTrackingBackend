@@ -2,10 +2,13 @@ package com.dcl.user;
 
 import java.util.Scanner;
 
+import com.dcl.dto.User;
+
 public class Main {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+      
 
         while (true) {
             System.out.println("\n===== Bug Tracker =====");
@@ -22,7 +25,7 @@ public class Main {
             sc.nextLine();
 
             if (choice == 1) {
-                AddUser.addUser(sc);
+                AddUser.addUser();
             } else if (choice == 2) {
                 RaiseTicket.raiseTicket(sc);
             } else if (choice == 3) {
@@ -41,8 +44,8 @@ public class Main {
             } else {
                 System.err.println("Invalid choice");
             }
-            sc.nextLine();
+           // sc.nextLine();
         }
-        sc.close();
+        //sc.close();
     }
 }

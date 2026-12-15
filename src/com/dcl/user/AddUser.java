@@ -2,29 +2,32 @@ package com.dcl.user;
 
 import java.util.Scanner;
 
-import com.roshan.bugtracker.dao.UserDao;
-import com.roshan.bugtracker.dao.UserDaoImpl;
-import com.roshan.bugtracker.dto.User;
+import com.dcl.user.*;
+import com.dcl.dao.*;
+import com.dcl.dto.*;
 
 public class AddUser {
 
-    public static void addUser() {
-    	Scanner sc = new Scanner(System.in);
-    
+    public static void addUser(Scanner sc) {
+        UserDao ud = new UserDaoImp();
+        User u = new User();
+
         System.out.println("Enter name");
+        u.setName(sc.next());
+        sc.nextLine();
 
         System.out.println("Enter email");
-        String email = sc.nextLine();
-
+        u.setEmail(sc.next());
+        sc.nextLine();
+        
         System.out.println("Enter role (REPORTER/DEVELOPER/QA/ADMIN)");
-        String role = sc.nextLine().toUpperCase();
+        u.setRole(sc.next().toUpperCase());
+        sc.nextLine();
 
-  
-
-        //if () {
+        if (ud.addUser(u)) {
             System.out.println("User added");
-       // } else {
+        } else {
             System.out.println("Failed to add user");
         }
     }
-//}
+}

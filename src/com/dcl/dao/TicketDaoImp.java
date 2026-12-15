@@ -1,11 +1,19 @@
 package com.dcl.dao;
 
+import java.sql.Connection;
 import java.util.List;
 
+import com.dcl.connect.Connect;
 import com.dcl.dto.StatusHistory;
 import com.dcl.dto.Ticket;
 
 public class TicketDaoImp implements TicketDao {
+	
+	Connection con = null;
+
+	public TicketDaoImp() {
+		con = Connect.getConnect();
+	}
 
 	@Override
 	public int riseTicket(Ticket t) {
