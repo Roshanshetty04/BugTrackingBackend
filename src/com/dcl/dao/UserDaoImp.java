@@ -1,6 +1,8 @@
 package com.dcl.dao;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.util.List;
 
 import com.dcl.connect.Connect;
@@ -15,9 +17,25 @@ public class UserDaoImp implements UserDao {
 
 	@Override
 	public boolean addDao(User u) {
-		String Query= "insert into user values(0,?,?,?)";
-		con.
-		return false;
+		String Query= "insert into users values(0,?,?,?)";
+		int res = 0;
+		try {
+			PreparedStatement ps=	con.prepareStatement(Query);
+			
+			ps.setString(1, u.getName());
+			ps.setString(2, u.getEmail());
+			ps.setString(3, u.getRole());
+			
+			res =ps.executeUpdate();
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		if(res>0) {
+		return true;
+		}else {
+			return false;
+		}
 	}
 
 	@Override

@@ -2,13 +2,13 @@ package com.dcl.user;
 
 import java.util.Scanner;
 
-import com.dcl.user.*;
 import com.dcl.dao.*;
 import com.dcl.dto.*;
 
 public class AddUser {
 
-    public static void addUser(Scanner sc) {
+    public static void addUser() {
+    	Scanner sc= new Scanner(System.in);
         UserDao ud = new UserDaoImp();
         User u = new User();
 
@@ -24,10 +24,10 @@ public class AddUser {
         u.setRole(sc.next().toUpperCase());
         sc.nextLine();
 
-        if (ud.addUser(u)) {
+        if (ud.addDao(u)) {
             System.out.println("User added");
         } else {
-            System.out.println("Failed to add user");
+            System.err.println("Failed to add user");
         }
     }
 }
