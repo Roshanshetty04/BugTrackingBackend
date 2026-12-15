@@ -2,7 +2,7 @@ package com.dcl.user;
 
 import java.util.Scanner;
 
-public class Test {
+public class Main {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -41,6 +41,7 @@ public class Test {
             } else {
                 System.err.println("Invalid choice");
             }
+            sc.nextLine();
         }
         sc.close();
     }

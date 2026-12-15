@@ -2,13 +2,12 @@ package com.dcl.user;
 
 import java.util.Scanner;
 
-import com.roshan.bugtracker.dao.TicketDao;
-import com.roshan.bugtracker.dao.TicketDaoImpl;
+import com.dcl.dto.Ticket;
 
 public class AssignTicket {
 
     public static void assignTicket(Scanner sc) {
-        TicketDao td = new TicketDaoImpl();
+        Ticket td = new Ticket();
 
         System.out.println("Enter ticket id");
         int ticketId = sc.nextInt();
