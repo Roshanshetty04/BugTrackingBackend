@@ -2,7 +2,9 @@ package com.dcl.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.dcl.connect.Connect;
@@ -68,8 +70,28 @@ public class TicketDaoImp implements TicketDao {
 
 	@Override
 	public List<StatusHistory> getHistory(int ticketId) {
-		// TODO Auto-generated method stub
-		return null;
+		String query = "SELECT * FROM status_history where ticket_id=?";
+		ResultSet rs = null;
+		PreparedStatement ps = null;
+		List<StatusHistory> list = new ArrayList<>();
+		try {
+			ps = con.prepareStatement(query);
+			ps.setInt(1, ticketId);
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				StatusHistory h = new StatusHistory();
+				h.setTicketId(rs.getInt("ticket_id"));
+				h.setOldStatus(rs.getString("old_Status"));
+				h.setNewStatus(rs.getString("new_status"));
+				h.setChangedBy(rs.getInt("changed_by"));
+				h.setChangedAt(rs.getTimestamp("changed_at"));
+				list.add(h);
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return list;
 	}
 
 }
