@@ -101,12 +101,12 @@ public class TicketDaoImp implements TicketDao {
 
 			// 2. update the ticket(also save the time if it is resolved)
 
-			PreparedStatement ps = null;
+		
 			if (newStatus.equals("RESOLVED")) {
-				ps = con.prepareStatement(Query2);
-				ps.setString(1, newStatus);
-				ps.setTimestamp(2, new Timestamp(System.currentTimeMillis()));
-				ps.setInt(3, ticketId);
+				PreparedStatement ps1 = con.prepareStatement(Query2);
+				ps1.setString(1, newStatus);
+				ps1.setTimestamp(2, new Timestamp(System.currentTimeMillis()));
+				ps1.setInt(3, ticketId);
 			} else {
 				ps = con.prepareStatement(Query3);
 				ps.setString(1, newStatus);
