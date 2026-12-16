@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,40 +24,37 @@ public class TicketDaoImp implements TicketDao {
 
 	@Override
 	public int riseTicket(Ticket t) {
-		
-		  int id = 0;
 
-	        String query = "INSERT INTO tickets (title, description, severity, status, reported_by) VALUES (?, ?, ?, ?, ?)";
+		int id = 0;
 
-	        try {
-	            PreparedStatement ps = con.prepareStatement(
-	                    query, Statement.RETURN_GENERATED_KEYS);
+		String query = "INSERT INTO tickets (title, description, severity, status, reported_by) VALUES (?, ?, ?, ?, ?)";
 
-	            ps.setString(1, t.getTitle());
-	            ps.setString(2, t.getDescription());
-	            ps.setString(3, t.getSeverity());
-	            ps.setString(4, "OPEN");
-	            ps.setInt(5, t.getReportedBy());
+		try {
+			PreparedStatement ps = con.prepareStatement(query, Statement.RETURN_GENERATED_KEYS);
 
-	            int rows = ps.executeUpdate();
+			ps.setString(1, t.getTitle());
+			ps.setString(2, t.getDescription());
+			ps.setString(3, t.getSeverity());
+			ps.setString(4, "OPEN");
+			ps.setInt(5, t.getReportedBy());
 
-	            if (rows > 0) {
+			int rows = ps.executeUpdate();
 
-	                ResultSet rs = ps.getGeneratedKeys();
+			if (rows > 0) {
 
-	                if (rs.next()) {
-	                    id = rs.getInt(1);
-	                }
-	            }
+				ResultSet rs = ps.getGeneratedKeys();
 
-	        } catch (SQLException e) {
-	            e.printStackTrace();
-	        }
+				if (rs.next()) {
+					id = rs.getInt(1);
+				}
+			}
 
-	        return id;
-	    }
-	
-	
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return id;
+	}
 
 	@Override
 	public boolean assignTicket(int ticket, int developerId) {
@@ -83,65 +81,112 @@ public class TicketDaoImp implements TicketDao {
 	}
 
 	@Override
-	public boolean changeStatus(int ticket) {
-		// TODO Auto-generated method stub
-		return false;
+	public boolean changeStatus(int ticketId, String newStatus, int UserId) {
+		String Query1 = "SELECT status FROM tickets WHERE ticket_id = ?";
+		String Query2 = "UPDATE tickets SET status = ?, resolved_at = ? WHERE ticket_id = ?";
+		String Query3 = "UPDATE tickets SET status = ? WHERE ticket_id = ?";
+		String Query4 = "INSERT INTO status_history (ticket_id, old_status, new_status, changed_by) VALUES (?, ?, ?, ?)";
+		// 1.read old Status
+		try {
+			PreparedStatement ps = con.prepareStatement(Query1);
+			ps.setInt(1, ticketId);
+
+			ResultSet rs = ps.executeQuery();
+
+			if (!rs.next()) {
+				System.out.println("TicketId " + ticketId + " not found");
+				return false;
+			}
+			String oldStatus = rs.getString("status");
+
+			// 2. update the ticket(also save the time if it is resolved)
+
+			PreparedStatement ps = null;
+			if (newStatus.equals("RESOLVED")) {
+				ps = con.prepareStatement(Query2);
+				ps.setString(1, newStatus);
+				ps.setTimestamp(2, new Timestamp(System.currentTimeMillis()));
+				ps.setInt(3, ticketId);
+			} else {
+				ps = con.prepareStatement(Query3);
+				ps.setString(1, newStatus);
+				ps.setInt(2, ticketId);
+			}
+			ps.executeUpdate();
+
+			// 3.save the changes in status_histiory
+			PreparedStatement ps3 = con.prepareStatement(Query4);
+			StatusHistory sh = new StatusHistory();
+			ps3.setInt(1, ticketId);
+			ps3.setString(2, oldStatus);
+			ps3.setString(3, newStatus);
+			ps3.setInt(4, sh.getChangedBy());
+			ps3.executeUpdate();
+
+			return true;
+		} catch (SQLException e) {
+			System.out.println("Could not change status: " + e.getMessage());
+			return false;
+		} finally {
+			try {
+
+				con.close();
+			} catch (SQLException e) {
+
+				e.printStackTrace();
+			}
+		}
 	}
 
 	@Override
 	public void openTicketBySeverity() {
-		String query = "SELECT severity, status, COUNT(*) "
-	               + "FROM tickets GROUP BY severity, status";
+		String query = "SELECT severity, status, COUNT(*) " + "FROM tickets GROUP BY severity, status";
 
-	    try {
-	        PreparedStatement ps = con.prepareStatement(query);
+		try {
+			PreparedStatement ps = con.prepareStatement(query);
 
-	        ResultSet rs = ps.executeQuery();
+			ResultSet rs = ps.executeQuery();
 
-	        System.out.println("Severity  \t  Status     \t    Count");
+			System.out.println("Severity  \t  Status     \t    Count");
 
-	        while (rs.next()) {
+			while (rs.next()) {
 
-	            String severity = rs.getString(1);
-	            String status = rs.getString(2);
-	            int count = rs.getInt(3);
+				String severity = rs.getString(1);
+				String status = rs.getString(2);
+				int count = rs.getInt(3);
 
-	            System.out.println(severity + " \t\t" + status + "\t\t" + count);
-	        }
+				System.out.println(severity + " \t\t" + status + "\t\t" + count);
+			}
 
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 	}
-		// TODO Auto-generated method stub
 
-	
 
 	@Override
 	public double avgResolutionHours() {
 		String sql = "SELECT AVG(TIMESTAMPDIFF(HOUR, created_at, resolved_at)) "
-	               + "FROM tickets WHERE status = 'RESOLVED'";
-		
+				+ "FROM tickets WHERE status = 'RESOLVED'";
 
-	    try {
-	        PreparedStatement ps = con.prepareStatement(sql);
+		try {
+			PreparedStatement ps = con.prepareStatement(sql);
 
-	        ResultSet rs = ps.executeQuery();
+			ResultSet rs = ps.executeQuery();
 
-	        if (rs.next()) {
-	            double hours = rs.getDouble(1);
+			if (rs.next()) {
+				double hours = rs.getDouble(1);
 
-	            System.out.println("Average Resolution Time: " + hours + " hours");
+				System.out.println("Average Resolution Time: " + hours + " hours");
 
-	            return hours;
-	        }
+				return hours;
+			}
 
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 
-	    return 0;
-	
+		return 0;
 
 	}
 

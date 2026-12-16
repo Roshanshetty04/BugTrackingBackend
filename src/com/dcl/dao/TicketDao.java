@@ -10,7 +10,7 @@ public interface TicketDao {
 
 	boolean assignTicket(int ticket, int developerId);
 
-	boolean changeStatus(int ticket);
+	boolean changeStatus(int ticketId, String Status, int UserId);
 
 	void openTicketBySeverity();
 
