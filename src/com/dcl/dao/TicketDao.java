@@ -6,6 +6,7 @@ import com.dcl.dto.StatusHistory;
 import com.dcl.dto.Ticket;
 
 public interface TicketDao {
+	
 	int riseTicket(Ticket t);
 
 	boolean assignTicket(int ticket, int developerId);
