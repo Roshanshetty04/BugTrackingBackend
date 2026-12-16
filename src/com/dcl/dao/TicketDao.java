@@ -17,4 +17,6 @@ public interface TicketDao {
 	void avgResolutionHours();
 
 	List<StatusHistory> getHistory(int ticketId);
+
+	
 }
