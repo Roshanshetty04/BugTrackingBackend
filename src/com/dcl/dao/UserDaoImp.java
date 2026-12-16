@@ -43,7 +43,7 @@ public class UserDaoImp implements UserDao {
 	@Override
 	public List<User> getAllUsers() {
 		String Query = "Select * from users";
-		User u = null;
+		User u=null;
 		ArrayList<User> al = new ArrayList<>();
 
 		try {
@@ -52,16 +52,18 @@ public class UserDaoImp implements UserDao {
 			ResultSet res = ps.executeQuery();
 
 			while (res.next()) {
-				u=new User();
+				u = new User();
 				u.setUserId(res.getInt("user_id"));
 				u.setName(res.getString("name"));
 				u.setEmail(res.getString("email"));
 				u.setRole(res.getString("role"));
+				
 
 				al.add(u);
 			}
 
 		} catch (SQLException e) {
+			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return al;
