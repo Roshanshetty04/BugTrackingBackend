@@ -81,58 +81,57 @@ public class TicketDaoImp implements TicketDao {
 	}
 
 	@Override
-	public boolean changeStatus(int ticketId, String newStatus, int UserId) {
-		String Query1 = "SELECT status FROM tickets WHERE ticket_id = ?";
-		String Query2 = "UPDATE tickets SET status = ?, resolved_at = ? WHERE ticket_id = ?";
-		String Query3 = "UPDATE tickets SET status = ? WHERE ticket_id = ?";
-		String Query4 = "INSERT INTO status_history (ticket_id, old_status, new_status, changed_by) VALUES (?, ?, ?, ?)";
-		// 1.read old Status
-		try {
-			PreparedStatement ps = con.prepareStatement(Query1);
-			ps.setInt(1, ticketId);
+	public boolean changeStatus(int ticketId, String newStatus, int changedBy) {
+		Connection con = Connect.getConnect();
+		if (con == null) {
+			System.out.println("No database connection");
+			return false;
+		}
 
-			ResultSet rs = ps.executeQuery();
+		try {
+			// 1. read the old status
+			PreparedStatement ps1 = con.prepareStatement("SELECT status FROM tickets WHERE ticket_id = ?");
+			ps1.setInt(1, ticketId);
+			ResultSet rs = ps1.executeQuery();
 
 			if (!rs.next()) {
-				System.out.println("TicketId " + ticketId + " not found");
+				System.out.println("Ticket " + ticketId + " not found");
 				return false;
 			}
 			String oldStatus = rs.getString("status");
 
-			// 2. update the ticket(also save the time if it is resolved)
-
-		
+			// 2. update the ticket (also save the time if it is RESOLVED)
+			PreparedStatement ps2;
 			if (newStatus.equals("RESOLVED")) {
-				PreparedStatement ps1 = con.prepareStatement(Query2);
-				ps1.setString(1, newStatus);
-				ps1.setTimestamp(2, new Timestamp(System.currentTimeMillis()));
-				ps1.setInt(3, ticketId);
+				ps2 = con.prepareStatement("UPDATE tickets SET status = ?, resolved_at = ? WHERE ticket_id = ?");
+				ps2.setString(1, newStatus);
+				ps2.setTimestamp(2, new Timestamp(System.currentTimeMillis()));
+				ps2.setInt(3, ticketId);
 			} else {
-				ps = con.prepareStatement(Query3);
-				ps.setString(1, newStatus);
-				ps.setInt(2, ticketId);
+				ps2 = con.prepareStatement("UPDATE tickets SET status = ? WHERE ticket_id = ?");
+				ps2.setString(1, newStatus);
+				ps2.setInt(2, ticketId);
 			}
-			ps.executeUpdate();
+			ps2.executeUpdate();
 
-			// 3.save the changes in status_histiory
-			PreparedStatement ps3 = con.prepareStatement(Query4);
-			StatusHistory sh = new StatusHistory();
+			// 3. save the change in status_history
+			PreparedStatement ps3 = con.prepareStatement(
+					"INSERT INTO status_history (ticket_id, old_status, new_status, changed_by) VALUES (?, ?, ?, ?)");
 			ps3.setInt(1, ticketId);
 			ps3.setString(2, oldStatus);
 			ps3.setString(3, newStatus);
-			ps3.setInt(4, sh.getChangedBy());
+			ps3.setInt(4, changedBy);
 			ps3.executeUpdate();
 
 			return true;
+
 		} catch (SQLException e) {
 			System.out.println("Could not change status: " + e.getMessage());
 			return false;
 		} finally {
 			try {
-
 				con.close();
 			} catch (SQLException e) {
-
 				e.printStackTrace();
 			}
 		}
@@ -162,7 +161,6 @@ public class TicketDaoImp implements TicketDao {
 			e.printStackTrace();
 		}
 	}
-
 
 	@Override
 	public double avgResolutionHours() {
