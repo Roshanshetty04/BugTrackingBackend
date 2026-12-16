@@ -14,7 +14,7 @@ public interface TicketDao {
 
 	void openTicketBySeverity();
 
-	void avgResolutionHours();
+	double avgResolutionHours();
 
 	List<StatusHistory> getHistory(int ticketId);
 

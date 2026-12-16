@@ -43,6 +43,8 @@ public class Main {
                 System.err.println("Invalid choice");
             }
            sc.nextLine();
+           System.out.println("enter");
+           System.out.println("enter");
         }
         sc.close();
     }

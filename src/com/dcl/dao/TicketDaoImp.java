@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,9 +23,40 @@ public class TicketDaoImp implements TicketDao {
 
 	@Override
 	public int riseTicket(Ticket t) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+		
+		  int id = 0;
+
+	        String query = "INSERT INTO tickets (title, description, severity, status, reported_by) VALUES (?, ?, ?, ?, ?)";
+
+	        try {
+	            PreparedStatement ps = con.prepareStatement(
+	                    query, Statement.RETURN_GENERATED_KEYS);
+
+	            ps.setString(1, t.getTitle());
+	            ps.setString(2, t.getDescription());
+	            ps.setString(3, t.getSeverity());
+	            ps.setString(4, "OPEN");
+	            ps.setInt(5, t.getReportedBy());
+
+	            int rows = ps.executeUpdate();
+
+	            if (rows > 0) {
+
+	                ResultSet rs = ps.getGeneratedKeys();
+
+	                if (rs.next()) {
+	                    id = rs.getInt(1);
+	                }
+	            }
+
+	        } catch (SQLException e) {
+	            e.printStackTrace();
+	        }
+
+	        return id;
+	    }
+	
+	
 
 	@Override
 	public boolean assignTicket(int ticket, int developerId) {
@@ -58,13 +90,58 @@ public class TicketDaoImp implements TicketDao {
 
 	@Override
 	public void openTicketBySeverity() {
+		String query = "SELECT severity, status, COUNT(*) "
+	               + "FROM tickets GROUP BY severity, status";
+
+	    try {
+	        PreparedStatement ps = con.prepareStatement(query);
+
+	        ResultSet rs = ps.executeQuery();
+
+	        System.out.println("Severity  \t  Status     \t    Count");
+
+	        while (rs.next()) {
+
+	            String severity = rs.getString(1);
+	            String status = rs.getString(2);
+	            int count = rs.getInt(3);
+
+	            System.out.println(severity + " \t\t" + status + "\t\t" + count);
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	}
 		// TODO Auto-generated method stub
 
-	}
+	
 
 	@Override
-	public void avgResolutionHours() {
-		// TODO Auto-generated method stub
+	public double avgResolutionHours() {
+		String sql = "SELECT AVG(TIMESTAMPDIFF(HOUR, created_at, resolved_at)) "
+	               + "FROM tickets WHERE status = 'RESOLVED'";
+		
+
+	    try {
+	        PreparedStatement ps = con.prepareStatement(sql);
+
+	        ResultSet rs = ps.executeQuery();
+
+	        if (rs.next()) {
+	            double hours = rs.getDouble(1);
+
+	            System.out.println("Average Resolution Time: " + hours + " hours");
+
+	            return hours;
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return 0;
+	
 
 	}
 
