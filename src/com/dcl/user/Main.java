@@ -44,8 +44,8 @@ public class Main {
             } else {
                 System.err.println("Invalid choice");
             }
-           // sc.nextLine();
+           sc.nextLine();
         }
-        //sc.close();
+        sc.close();
     }
 }
