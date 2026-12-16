@@ -29,7 +29,7 @@ public class Main {
             } else if (choice == 2) {
                 RaiseTicket.raiseTicket(sc);
             } else if (choice == 3) {
-                AssignTicket.assignTicket(t);
+                AssignTicket.assignTicket();
             } else if (choice == 4) {
                 ChangeStatus.changeStatus(sc);
             } else if (choice == 5) {

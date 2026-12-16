@@ -8,7 +8,7 @@ import com.dcl.dto.Ticket;
 public interface TicketDao {
 	int riseTicket(Ticket t);
 
-	boolean assignTicket(int ticket);
+	boolean assignTicket(int ticket, int developerId);
 
 	boolean changeStatus(int ticket);
 
@@ -17,6 +17,7 @@ public interface TicketDao {
 	void avgResolutionHours();
 
 	List<StatusHistory> getHistory(int ticketId);
+
 
 	
 }

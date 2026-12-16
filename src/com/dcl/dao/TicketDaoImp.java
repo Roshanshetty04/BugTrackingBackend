@@ -25,15 +25,15 @@ public class TicketDaoImp implements TicketDao {
 	}
 
 	@Override
-	public boolean assignTicket(int ticket) {
+	public boolean assignTicket(int ticket, int developerId {
 		User u = new User();
 		String query = "UPDATE tickets SET assigned_to = ? WHERE ticket_id = ?";
 		int res = 0;
 		try {
 			PreparedStatement ps = con.prepareStatement(query);
 
-			ps.setInt(1, ticket);
-			ps.setInt(2, u.getUserId());
+			ps.setInt(2, ticket);
+			ps.setInt(1, developerId);
 
 			res = ps.executeUpdate();
 

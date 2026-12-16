@@ -9,22 +9,21 @@ import com.dcl.dto.User;
 
 public class AssignTicket {
 
-    public static void assignTicket(int ticket) {
+    public static void assignTicket() {
     	Scanner sc = new Scanner(System.in);
+    	Ticket t = new Ticket();
     	User u = new User();
-        Ticket t = new Ticket();
         TicketDao td = new TicketDaoImp();
 
         System.out.println("Enter ticket id");
-        ticket =sc.nextInt();   
+        t.setTicketId(sc.nextInt());   
         sc.nextLine();
 
         System.out.println("Enter developer id");
         u.setUserId(sc.nextInt()); 
         sc.nextLine();
         
-       
-      if (td.assignTicket(ticket)) {
+      if (td.assignTicket(u.getUserId(),t.getTicketId())) {
             System.out.println("Ticket assigned");
        } else {
             System.out.println("Could not assign (check the ids)");
