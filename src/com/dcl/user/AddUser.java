@@ -2,8 +2,9 @@ package com.dcl.user;
 
 import java.util.Scanner;
 
-import com.dcl.dao.*;
-import com.dcl.dto.*;
+import com.dcl.dao.UserDao;
+import com.dcl.dao.UserDaoImp;
+import com.dcl.dto.User;
 
 public class AddUser {
 
@@ -19,7 +20,7 @@ public class AddUser {
         System.out.println("Enter email");
         u.setEmail(sc.next());
         sc.nextLine();
-        
+
         System.out.println("Enter role (REPORTER/DEVELOPER/QA/ADMIN)");
         u.setRole(sc.next().toUpperCase());
         sc.nextLine();

@@ -19,5 +19,5 @@ public interface TicketDao {
 	List<StatusHistory> getHistory(int ticketId);
 
 
-	
+
 }

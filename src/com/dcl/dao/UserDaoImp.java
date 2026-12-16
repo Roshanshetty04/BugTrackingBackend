@@ -44,7 +44,7 @@ public class UserDaoImp implements UserDao {
 	public List<User> getAllUsers() {
 		String Query = "Select * from users";
 		User u = new User();
-		ArrayList<User> al = new ArrayList<User>();
+		ArrayList<User> al = new ArrayList<>();
 
 		try {
 			PreparedStatement ps = con.prepareStatement(Query);

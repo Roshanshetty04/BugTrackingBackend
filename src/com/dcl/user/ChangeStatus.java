@@ -20,8 +20,8 @@ public class ChangeStatus {
 		System.out.println("Enter your user id");
 		u.setUserId(sc.nextInt());
 		sc.nextLine();
-		
-		
+
+
 
 	}
 }

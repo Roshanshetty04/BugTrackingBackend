@@ -16,13 +16,13 @@ public class AssignTicket {
         TicketDao td = new TicketDaoImp();
 
         System.out.println("Enter ticket id");
-        t.setTicketId(sc.nextInt());   
+        t.setTicketId(sc.nextInt());
         sc.nextLine();
 
         System.out.println("Enter developer id");
-        u.setUserId(sc.nextInt()); 
+        u.setUserId(sc.nextInt());
         sc.nextLine();
-        
+
       if (td.assignTicket(u.getUserId(),t.getTicketId())) {
             System.out.println("Ticket assigned");
        } else {
