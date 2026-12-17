@@ -217,9 +217,8 @@ ORDER BY h.changed_at;
 
 ## Team
 
-- Roshan - https://github.com/Roshanshetty04
-- Partner 1 - (add GitHub link)
-- Partner 2 - (add GitHub link)
+- Roshan Shetty - https://github.com/Roshanshetty04
+- Yadhunandhan - https://github.com/Yadhu2004-java
 
 ## Future improvements
 
